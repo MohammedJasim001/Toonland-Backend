@@ -5,6 +5,9 @@ import DBConnection from "./config/db";
 import config from "./config/config";
 import { createServer } from "http";
 
+//routes
+import userRoutes from "./routes/user.routes";
+
 const PORT = config.PORT || 3000;
 const app = express();
 app.use(morgan("dev"));
@@ -14,6 +17,8 @@ app.use(cookieParser());
 import cors from "cors";
 import { notFoundHandler } from "./middlewares/notFound";
 import globalErrorHandling from "./utils/globalErrorHandling";
+
+app.use("/api/v1/users", userRoutes);
 
 app.use(
   cors({
